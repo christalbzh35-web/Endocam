@@ -69,13 +69,11 @@ class EndoFragment : CameraFragment() {
         msg: String?
     ) {
         when (code) {
-            ICameraStateCallBack.State.OPENED -> {
-                val best = getAllPreviewSizes()?.maxByOrNull { it.width * it.height }
-                if (best != null) {
-                    updateResolution(best.width, best.height)
-                    info.text = "${best.width} × ${best.height} (MJPEG)"
-                }
-            }
+ICameraStateCallBack.State.OPENED -> {
+    val sizes = getAllPreviewSizes()
+    info.text = "Caméra ouverte. Tailles : " +
+        (sizes?.joinToString { "${it.width}×${it.height}" } ?: "inconnues")
+}
             ICameraStateCallBack.State.CLOSED -> info.text = "Caméra déconnectée"
             ICameraStateCallBack.State.ERROR -> info.text = "Erreur : ${msg ?: ""}"
         }

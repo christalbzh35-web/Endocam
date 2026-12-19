@@ -23,3 +23,10 @@ dependencies {
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.2.10")
 }
+configurations.all {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "com.github.jiangdongguo") {
+            useTarget("com.github.jiangdongguo.AndroidUSBCamera:${requested.name}:${requested.version}")
+        }
+    }
+}

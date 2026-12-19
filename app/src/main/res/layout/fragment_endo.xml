@@ -18,24 +18,24 @@
         android:id="@+id/info"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="12dp"
+        android:layout_margin="8dp"
         android:padding="6dp"
         android:background="#88000000"
         android:textColor="#FFFFFF"
-        android:text="Branchez l'endoscope (OTG)…" />
+        android:textSize="12sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="#88000000"
-        android:gravity="center"
         android:orientation="horizontal"
-        android:padding="8dp">
-        <Button android:id="@+id/btnRes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Résolution" />
-        <Button android:id="@+id/btnPhoto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Photo" />
-        <Button android:id="@+id/btnVideo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vidéo" />
-        <Button android:id="@+id/btnRotate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⟳" />
-        <Button android:id="@+id/btnMirror" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⇋" />
+        android:padding="4dp">
+        <Button android:id="@+id/btnRes" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="Résol." />
+        <Button android:id="@+id/btnMode" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="Mode" />
+        <Button android:id="@+id/btnPhoto" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="Photo" />
+        <Button android:id="@+id/btnVideo" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="Vidéo" />
+        <Button android:id="@+id/btnRotate" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="⟳" />
+        <Button android:id="@+id/btnMirror" style="?android:attr/buttonStyleSmall" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minWidth="0dp" android:textSize="11sp" android:text="⇋" />
     </LinearLayout>
 </FrameLayout>

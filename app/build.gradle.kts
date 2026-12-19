@@ -21,7 +21,8 @@ android {
 dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.core:core-ktx:1.12.0")
-    implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.2.10")
+    implementation("com.github.ernestp.AndroidUSBCamera:libausbc:3.6.0")
+    implementation("com.github.ernestp.AndroidUSBCamera:libuvc:3.6.0")
 }
 configurations.all {
     resolutionStrategy.eachDependency {

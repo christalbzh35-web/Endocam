@@ -68,22 +68,22 @@ class EndoFragment : CameraFragment() {
     private fun reqW() = prefs().getInt("w", 640)
     private fun reqH() = prefs().getInt("h", 480)
 
-    private var contrast: Int
-        get() = prefs().getInt("contrast", 50)
-        set(v) { prefs().edit().putInt("contrast", v).apply() }
-    private var bright: Int
-        get() = prefs().getInt("bright", 50)
-        set(v) { prefs().edit().putInt("bright", v).apply() }
-    private var sat: Int
-        get() = prefs().getInt("sat", 50)
-        set(v) { prefs().edit().putInt("sat", v).apply() }
-    private var fillScreen: Boolean
+    private var prefContrast: Int
+        get() = prefs().getInt("prefContrast", 50)
+        set(v) { prefs().edit().putInt("prefContrast", v).apply() }
+    private var prefBright: Int
+        get() = prefs().getInt("prefBright", 50)
+        set(v) { prefs().edit().putInt("prefBright", v).apply() }
+    private var prefSat: Int
+        get() = prefs().getInt("prefSat", 50)
+        set(v) { prefs().edit().putInt("prefSat", v).apply() }
+    private var prefFill: Boolean
         get() = prefs().getBoolean("fill", true)
         set(v) { prefs().edit().putBoolean("fill", v).apply() }
-    private var rotationDeg: Int
+    private var prefRotation: Int
         get() = prefs().getInt("rot", 0)
         set(v) { prefs().edit().putInt("rot", v).apply() }
-    private var mirrored: Boolean
+    private var prefMirror: Boolean
         get() = prefs().getBoolean("mirror", false)
         set(v) { prefs().edit().putBoolean("mirror", v).apply() }
 
@@ -227,26 +227,27 @@ class EndoFragment : CameraFragment() {
 
     // ---------- affichage plein écran, rotation, miroir ----------
     private fun applyFit() {
-        if (!::cameraView.isInitialized) return
+        if (!::cameraView.isInitialized || !isAdded) return
         val vw = cameraView.width.toFloat()
         val vh = cameraView.height.toFloat()
         val bw = cameraBox.width.toFloat()
         val bh = cameraBox.height.toFloat()
         if (vw <= 0f || vh <= 0f || bw <= 0f || bh <= 0f) return
-        val quarter = (rotationDeg / 90) % 2 == 1
+        val quarter = (prefRotation / 90) % 2 == 1
         val ew = if (quarter) vh else vw
         val eh = if (quarter) vw else vh
-        val s = if (fillScreen) max(bw / ew, bh / eh) else min(bw / ew, bh / eh)
-        cameraView.rotation = rotationDeg.toFloat()
-        cameraView.scaleX = if (mirrored) -s else s
+        val s = if (prefFill) max(bw / ew, bh / eh) else min(bw / ew, bh / eh)
+        cameraView.rotation = prefRotation.toFloat()
+        cameraView.scaleX = if (prefMirror) -s else s
         cameraView.scaleY = s
     }
 
     // ---------- confort d'image (aperçu uniquement) ----------
     private fun applyFilter() {
-        val c = 2.0.pow((contrast - 50) / 50.0).toFloat()
-        val s = 2.0.pow((sat - 50) / 50.0).toFloat()
-        val b = (bright - 50) * 2f
+        if (!isAdded) return
+        val c = 2.0.pow((prefContrast - 50) / 50.0).toFloat()
+        val s = 2.0.pow((prefSat - 50) / 50.0).toFloat()
+        val b = (prefBright - 50) * 2f
         val t = (1f - c) * 128f + b
         val cm = ColorMatrix().apply { setSaturation(s) }
         cm.postConcat(
@@ -272,14 +273,14 @@ class EndoFragment : CameraFragment() {
         btnRes.setOnClickListener { chooseResolution() }
 
         val sw = v.findViewById<SwitchCompat>(R.id.sSwFill)
-        sw.isChecked = fillScreen
-        sw.setOnCheckedChangeListener { _, on -> fillScreen = on; applyFit() }
+        sw.isChecked = prefFill
+        sw.setOnCheckedChangeListener { _, on -> prefFill = on; applyFit() }
 
         v.findViewById<Button>(R.id.sBtnRotate).setOnClickListener {
-            rotationDeg = (rotationDeg + 90) % 360; applyFit()
+            prefRotation = (prefRotation + 90) % 360; applyFit()
         }
         v.findViewById<Button>(R.id.sBtnMirror).setOnClickListener {
-            mirrored = !mirrored; applyFit()
+            prefMirror = !prefMirror; applyFit()
         }
 
         val sbC = v.findViewById<SeekBar>(R.id.sSbContrast)
@@ -295,12 +296,12 @@ class EndoFragment : CameraFragment() {
                 override fun onStopTrackingTouch(s: SeekBar?) {}
             })
         }
-        bind(sbC, contrast) { contrast = it }
-        bind(sbB, bright) { bright = it }
-        bind(sbS, sat) { sat = it }
+        bind(sbC, prefContrast) { prefContrast = it }
+        bind(sbB, prefBright) { prefBright = it }
+        bind(sbS, prefSat) { prefSat = it }
 
         fun setAll(c: Int, b: Int, s: Int) {
-            contrast = c; bright = b; sat = s
+            prefContrast = c; prefBright = b; prefSat = s
             sbC.progress = c; sbB.progress = b; sbS.progress = s
             applyFilter()
         }

@@ -1,1 +1,8 @@
-<resources></resources>
+<resources>
+    <style name="Theme.EndoCam" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#0E3A5F</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#19C3B1</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

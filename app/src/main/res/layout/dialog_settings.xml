@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView style="@style/TextAppearance.AppCompat.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="IMAGE" android:textColor="#19C3B1" android:textStyle="bold" />
+        <Button android:id="@+id/sBtnRes" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_action" android:textAllCaps="false" android:textColor="#FFFFFF" android:layout_marginTop="6dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Plus la résolution est grande, plus l'image est fine. L'appli redémarre pour l'appliquer." android:textColor="#90A4AE" android:textSize="12sp" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/sSwFill" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Remplir tout l'écran (recadre légèrement)" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+            <Button android:id="@+id/sBtnRotate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="⟳ Pivoter l'image" android:textAllCaps="false" />
+            <Button android:id="@+id/sBtnMirror" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="⇋ Miroir" android:textAllCaps="false" />
+        </LinearLayout>
+
+        <TextView style="@style/TextAppearance.AppCompat.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="CONFORT D'IMAGE" android:textColor="#19C3B1" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Contraste" />
+        <SeekBar android:id="@+id/sSbContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Luminosité" />
+        <SeekBar android:id="@+id/sSbBright" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Couleurs" />
+        <SeekBar android:id="@+id/sSbSat" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+            <Button android:id="@+id/sBtnEnhance" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="✨ Améliorer" android:textAllCaps="false" />
+            <Button android:id="@+id/sBtnReset" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Réinitialiser" android:textAllCaps="false" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ces réglages agissent sur l'aperçu à l'écran. Les photos et vidéos sont enregistrées sans retouche." android:textColor="#90A4AE" android:textSize="12sp" />
+
+        <TextView style="@style/TextAppearance.AppCompat.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="CONNEXION ET DÉPANNAGE" android:textColor="#19C3B1" android:textStyle="bold" />
+        <Button android:id="@+id/sBtnReconnect" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="🔄 Redémarrer la connexion" android:textAllCaps="false" />
+        <Button android:id="@+id/sBtnMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Le mode d'affichage ne se change que si l'image reste noire malgré un endoscope bien branché." android:textColor="#90A4AE" android:textSize="12sp" />
+        <Button android:id="@+id/sBtnLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🛠 Journal technique" android:textAllCaps="false" />
+        <TextView android:id="@+id/sTvDiag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#90A4AE" android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

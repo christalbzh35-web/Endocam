@@ -5,6 +5,14 @@ plugins {
 android {
     namespace = "fr.chris.endocam"
     compileSdk = 36
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
     defaultConfig {
         applicationId = "fr.chris.endocam"
         minSdk = 24

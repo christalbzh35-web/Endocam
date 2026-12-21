@@ -60,11 +60,11 @@ class EndoFragment : CameraFragment() {
     private var uiHidden = false
     private var overlayAction: (() -> Unit)? = null
 
-    private val modeNames = listOf("OpenGL + MJPEG", "Normal + MJPEG", "OpenGL + YUYV", "Normal + YUYV")
+    private val modeNames = listOf("OpenGL + YUYV", "Normal + YUYV", "OpenGL + MJPEG", "Normal + MJPEG")
 
     // ---------- réglages mémorisés ----------
     private fun prefs() = requireContext().getSharedPreferences("endo", Context.MODE_PRIVATE)
-    private fun modeIndex() = prefs().getInt("mode", 0).coerceIn(0, 3)
+    private fun modeIndex() = prefs().getInt("mode2", 0).coerceIn(0, 3)
     private fun reqW() = prefs().getInt("w", 640)
     private fun reqH() = prefs().getInt("h", 480)
 
@@ -137,7 +137,7 @@ class EndoFragment : CameraFragment() {
     override fun getCameraRequest(): CameraRequest {
         val m = modeIndex()
         val render = if (m == 1 || m == 3) CameraRequest.RenderMode.NORMAL else CameraRequest.RenderMode.OPENGL
-        val format = if (m >= 2) CameraRequest.PreviewFormat.FORMAT_YUYV else CameraRequest.PreviewFormat.FORMAT_MJPEG
+        val format = if (m <= 1) CameraRequest.PreviewFormat.FORMAT_YUYV else CameraRequest.PreviewFormat.FORMAT_MJPEG
         return CameraRequest.Builder()
             .setPreviewWidth(reqW())
             .setPreviewHeight(reqH())
@@ -203,7 +203,7 @@ class EndoFragment : CameraFragment() {
             }
             phase == 1 -> {
                 overlay.visibility = View.GONE
-                chip.text = if (recording) "🔴 Enregistrement…" else "🟢 Connecté · ${reqW()}×${reqH()}"
+                chip.text = if (recording) "🔴 Enregistrement…" else "🟢 Connecté · ${currentSizeText()}"
             }
             phase == 2 -> {
                 chip.text = "⚪ Déconnecté"
@@ -223,6 +223,11 @@ class EndoFragment : CameraFragment() {
                 )
             }
         }
+    }
+
+    private fun currentSizeText(): String {
+        val sz = getCurrentPreviewSize()
+        return if (sz != null) "${sz.width}×${sz.height}" else "${reqW()}×${reqH()}"
     }
 
     // ---------- affichage plein écran, rotation, miroir ----------
@@ -312,7 +317,7 @@ class EndoFragment : CameraFragment() {
         val btnMode = v.findViewById<Button>(R.id.sBtnMode)
         btnMode.text = "Mode d'affichage : ${modeNames[modeIndex()]}   ›"
         btnMode.setOnClickListener {
-            prefs().edit().putInt("mode", (modeIndex() + 1) % 4).apply()
+            prefs().edit().putInt("mode2", (modeIndex() + 1) % 4).commit()
             toast("Mode ${modeNames[modeIndex()]} : redémarrage…")
             restartApp(requireActivity())
         }
@@ -339,7 +344,7 @@ class EndoFragment : CameraFragment() {
         AlertDialog.Builder(requireContext())
             .setTitle("Résolution (redémarrage automatique)")
             .setItems(labels) { _, i ->
-                prefs().edit().putInt("w", sizes[i].width).putInt("h", sizes[i].height).apply()
+                prefs().edit().putInt("w", sizes[i].width).putInt("h", sizes[i].height).commit()
                 toast("Résolution ${labels[i]} : redémarrage…")
                 restartApp(requireActivity())
             }.show()

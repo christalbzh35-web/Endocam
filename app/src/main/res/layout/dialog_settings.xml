@@ -33,7 +33,7 @@
         <TextView style="@style/TextAppearance.AppCompat.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="CONNEXION ET DÉPANNAGE" android:textColor="#19C3B1" android:textStyle="bold" />
         <Button android:id="@+id/sBtnReconnect" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="🔄 Redémarrer la connexion" android:textAllCaps="false" />
         <Button android:id="@+id/sBtnMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Le mode d'affichage ne se change que si l'image reste noire malgré un endoscope bien branché." android:textColor="#90A4AE" android:textSize="12sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Votre endoscope n'envoie que du YUYV (image non compressée) : choisissez « OpenGL + YUYV » ou « Normal + YUYV ». Les modes MJPEG ne fonctionnent pas avec lui." android:textColor="#90A4AE" android:textSize="12sp" />
         <Button android:id="@+id/sBtnLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🛠 Journal technique" android:textAllCaps="false" />
         <TextView android:id="@+id/sTvDiag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#90A4AE" android:textSize="12sp" />
     </LinearLayout>
